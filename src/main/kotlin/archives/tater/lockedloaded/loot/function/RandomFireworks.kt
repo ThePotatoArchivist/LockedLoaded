@@ -10,11 +10,11 @@ import net.minecraft.util.RandomSource
 import net.minecraft.util.valueproviders.ConstantInt
 import net.minecraft.util.valueproviders.IntProvider
 import net.minecraft.util.valueproviders.IntProviders
-import net.minecraft.world.item.DyeColor
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.component.FireworkExplosion
 import net.minecraft.world.item.component.Fireworks
 import net.minecraft.world.level.storage.loot.LootContext
+import net.minecraft.world.level.storage.loot.ValidationContext
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition
 import it.unimi.dsi.fastutil.ints.IntArrayList
@@ -52,11 +52,13 @@ class RandomFireworks(
         it[DataComponents.FIREWORKS] = generateFirework(it[DataComponents.FIREWORKS], context.random)
     }
 
+    override fun validateCustom(context: ValidationContext) {}
+
     override fun codec(): MapCodec<out LootItemConditionalFunction> = CODEC
 
     companion object {
         val ALL_SHAPES = FireworkExplosion.Shape.entries.toList()
-        val ALL_COLORS = DyeColor.entries.map { it.fireworkColor }
+        val ALL_COLORS: List<Int> = FireworkExplosion.DEFAULT_COLOR_TINTS.asList()
         val ONE: ConstantInt = ConstantInt.of(1)
 
         val CODEC: MapCodec<RandomFireworks> = RecordCodecBuilder.mapCodec { commonFields(it).and(it.group(

@@ -19,7 +19,7 @@ import static java.lang.Math.max;
 public class PiercingWeaponMixin {
     @WrapOperation(
             method = "canHitEntity",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;isPassengerOfSameVehicle(Lnet/minecraft/world/entity/Entity;)Z")
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;isPartOfSameEntityGraph(Lnet/minecraft/world/entity/Entity;)Z")
     )
     private static boolean allowSpearRocket(Entity instance, Entity other, Operation<Boolean> original) {
         return original.call(instance, other) && !(other instanceof FireworkRocketEntity);

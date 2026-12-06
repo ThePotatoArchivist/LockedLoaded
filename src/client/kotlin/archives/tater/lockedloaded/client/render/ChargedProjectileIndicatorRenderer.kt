@@ -8,12 +8,11 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry
-import net.minecraft.client.DeltaTracker
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.GuiGraphicsExtractor
+import net.minecraft.client.gui.GuiPipeline
 import net.minecraft.client.multiplayer.ClientLevel
 import net.minecraft.client.multiplayer.ClientPacketListener
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.core.component.DataComponents
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.item.ItemStack
@@ -42,10 +41,7 @@ object ChargedProjectileIndicatorRenderer : HudElement, ClientTickEvents.EndLeve
         ClientPlayConnectionEvents.DISCONNECT.register(this)
     }
 
-    override fun extractRenderState(
-        graphics: GuiGraphicsExtractor,
-        deltaTracker: DeltaTracker
-    ) {
+    override fun extractRenderState(graphics: GuiGraphicsExtractor) {
         if (displayTicks <= 0) return
         val crossbow = crossbow ?: return
         val maxDisplay = ChargedProjectileIndicator.maxProjectilesOrDefault(crossbow)
@@ -55,7 +51,7 @@ object ChargedProjectileIndicatorRenderer : HudElement, ClientTickEvents.EndLeve
         val y = graphics.guiHeight() / 2 + Y_MARGIN
         repeat(width) {
             graphics.blitSprite(
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 if (it < charged) ARROW_FULL else ARROW_EMPTY,
                 x + (ICON_WIDTH + GAP) * it,
                 y,
